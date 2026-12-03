@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "nodes": [
+    {
+      "id": "n-design-doc",
+      "type": "document",
+      "data": {
+        "documentId": "doc-mistlight-design"
+      },
+      "title": "雾灯镇谜案 · 主设计文档",
+      "description": "玩法、流程、词汇、实现与验证结果的唯一事实来源。"
+    },
+    {
+      "id": "n-vision",
+      "type": "text",
+      "data": {
+        "text": "视觉风格：扁平矢量故事书插画，儿童悬疑但不恐怖。深青与午夜蓝的雾夜环境，暖琥珀色的灯光只出现在局部，奶油色的纸张与衣物点缀。柔和的发光边缘、低饱和阴影、轻微纸纹颗粒。构图留出呼吸空间，物体轮廓干净可辨认，适合 8-11 岁儿童。\n\n实现方式：本工作区未接入图像生成服务，画布图片生成节点无法产出文件，因此标题主视觉、四个场景、结局插画、三张嫌疑人肖像、全部人物与道具都以 SVG 代码绘制（src/art/scenes.ts）；音乐与音效以 Web Audio 实时合成（src/audio.ts）。单词与例句朗读为 56 段离线生成的 WAV（src/assets/audio，由 scripts/generate-audio.mjs 调用 Windows SAPI 生成并裁剪静音），运行时用 HTMLAudioElement 播放，仅缺失片段时回退到 speechSynthesis。\n\n原生成提示词保留在此，供以后接入图像服务时参考；当前版本不声称使用生成图片。",
+        "instruction": "统一这款儿童英语悬疑解谜游戏所有插画的画风、色板与光照，并说明实际资产来源。"
+      },
+      "title": "美术与音频实现说明",
+      "description": "记录本项目的资产来源：无图像/音频生成服务，全部由代码绘制与合成。"
+    },
+    {
+      "id": "n-art-scenes",
+      "type": "file",
+      "data": {
+        "path": "src/art/scenes.ts"
+      },
+      "title": "生产资产 · 场景、人物与图标（SVG 源码）",
+      "description": "标题、四个地点、结局、三张嫌疑人肖像、猫头鹰/浣熊/兔子与全部道具的绘制代码；运行时内联为 SVG。"
+    },
+    {
+      "id": "n-art-style",
+      "type": "file",
+      "data": {
+        "path": "src/style.css"
+      },
+      "title": "生产资产 · 视觉系统与动效",
+      "description": "色板、字体、纸张与案卷 UI、字母块、证据章、场景雾与呼吸光晕等全部样式。"
+    },
+    {
+      "id": "n-art-audio",
+      "type": "file",
+      "data": {
+        "path": "src/audio.ts"
+      },
+      "title": "生产资产 · 音乐、音效与朗读",
+      "description": "Web Audio 合成的 72 BPM 循环音乐与全部音效；朗读片段播放、声音开关、TTS 兜底与静音时的明确提示。"
+    },
+    {
+      "id": "n-audio-clips",
+      "type": "file",
+      "title": "生产资产 · 56 段朗读语音",
+      "description": "28 个单词 + 28 个例句，16 kHz 单声道 WAV，已裁掉首尾静音；由 Vite 打包为哈希资源。",
+      "data": {
+        "path": "src/assets/audio",
+        "directory": true
+      }
+    },
+    {
+      "id": "n-audio-generator",
+      "type": "file",
+      "title": "工具 · 朗读生成脚本",
+      "description": "读取词表生成单词与例句 WAV，调用 scripts/tts.ps1（Windows SAPI）并裁剪静音；修改文本后重新运行，同时更新音频版本哈希。",
+      "data": {
+        "path": "scripts/generate-audio.mjs"
+      }
+    },
+    {
+      "id": "n-data-words",
+      "type": "file",
+      "data": {
+        "path": "src/data/words.ts"
+      },
+      "title": "内容 · 28 个单词与相关词",
+      "description": "单词、音标、中文、emoji、例句、例句翻译与相关词，供谜题、单词手册与复习共用。"
+    },
+    {
+      "id": "n-data-case",
+      "type": "file",
+      "data": {
+        "path": "src/data/case.ts"
+      },
+      "title": "内容 · 案件、19 条线索与嫌疑人",
+      "description": "四个地点的调查点、五种题型配置、证据文本、嫌疑人证词、结案陈词与结局文案。"
+    },
+    {
+      "id": "n-ui-puzzle",
+      "type": "file",
+      "data": {
+        "path": "src/ui/puzzle.ts"
+      },
+      "title": "实现 · 五种题型的交互",
+      "description": "拼词、词义、听音、填空、词序组句的作答、判定、提示、答错重置与键盘操作。"
+    },
+    {
+      "id": "n-game-main",
+      "type": "file",
+      "data": {
+        "path": "src/main.ts"
+      },
+      "title": "实现 · 流程与界面",
+      "description": "标题、简报、地图、场景、证据、单词手册、复习、指认、结局与重开的屏幕流程。"
+    },
+    {
+      "id": "n-verify",
+      "type": "text",
+      "data": {
+        "text": "无头 Chrome 完整通关：19/19 证据 → 指认鲁斯 → 结案陈词 → 结局，控制台无报错。\n朗读/输入回归 36/36：填空句完整例句与选项一致、音频版本哈希、单词与例句片段、静音时的“打开声音并朗读”提示、听音自动播放/重播、复习弹层 X 与“先离开”关闭、填空句与单词卡一致性、A–D 键盘作答、字母键 + Backspace、错误指认。\n布局/流程回归 41/41：360px 无横向滚动、点击目标 ≥32px、答错与清空、提示补字母、证据与单词详情（含朗读）、刷新持久化、重新调查清空案件/单词/掌握度并回首页、四场景/结案/结局。\n真实播放：有头 Chrome 与生产构建中，哈希 WAV 正常触发 playing/ended（单词 0.64s、例句 1.46s）。\n构建：tsc 通过，Vite 5.4.21 输出 dist + 56 段 WAV（约 2.1 MB）。\n预览 EPERM 修复：残留 dev server 占用 esbuild.exe；已停止进程、npm ci 修复依赖，并验证 HOST/PORT 冷启动 200。\n未验证：真实儿童测试、Safari/移动端自动播放策略、音乐主观听感。",
+        "instruction": "记录本次交付实际做过的检查与仍未验证的部分，避免把未做的测试当成已完成。"
+      },
+      "title": "验证记录",
+      "description": "最近一次自动化产出的证据摘要；详细说明见主设计文档第 10 节。"
+    }
+  ],
+  "edges": [],
+  "id": "bd355db8-81f7-471b-96d3-af08a92f8e5e"
+}

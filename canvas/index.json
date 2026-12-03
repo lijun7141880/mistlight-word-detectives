@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "mainDocumentId": "doc-mistlight-design",
+  "boards": [
+    {
+      "id": "bd355db8-81f7-471b-96d3-af08a92f8e5e",
+      "name": "雾灯镇谜案 · 设计"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-mistlight-design",
+      "title": "雾灯镇谜案 · 主设计文档"
+    }
+  ]
+}

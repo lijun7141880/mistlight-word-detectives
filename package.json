@@ -1,0 +1,22 @@
+{
+  "name": "mistlight-word-detectives",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "generate:audio": "node scripts/generate-audio.mjs",
+    "playtest": "node scripts/playtest.mjs",
+    "verify:ui": "node scripts/checks.mjs",
+    "verify:audio": "node scripts/audio-test.mjs",
+    "serve:dist": "node scripts/serve-dist.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

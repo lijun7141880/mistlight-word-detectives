@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "prompts": {},
+  "previews": {},
+  "origins": {
+    ".ohmygame/local/references/image.png": "uploaded"
+  },
+  "purposes": {
+    ".ohmygame/local/references/image.png": "reference"
+  },
+  "sources": {},
+  "axes": {}
+}

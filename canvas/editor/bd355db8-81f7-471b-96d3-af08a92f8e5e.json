@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "nodes": {
+    "n-design-doc": {
+      "x": 96,
+      "y": 96
+    },
+    "n-vision": {
+      "x": 96,
+      "y": 576
+    },
+    "n-art-scenes": {
+      "x": 656,
+      "y": 96
+    },
+    "n-art-style": {
+      "x": 656,
+      "y": 576
+    },
+    "n-art-audio": {
+      "x": 656,
+      "y": 1056
+    },
+    "n-data-words": {
+      "x": 1216,
+      "y": 96
+    },
+    "n-data-case": {
+      "x": 1216,
+      "y": 576
+    },
+    "n-ui-puzzle": {
+      "x": 1216,
+      "y": 1056
+    },
+    "n-game-main": {
+      "x": 1776,
+      "y": 96
+    },
+    "n-verify": {
+      "x": 1776,
+      "y": 576
+    }
+  },
+  "viewport": {
+    "x": -111,
+    "y": -16,
+    "zoom": 1
+  },
+  "view": "canvas"
+}
